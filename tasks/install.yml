@@ -115,6 +115,9 @@
     mode: "0644"
   register: convertx_systemd_service_result
 
+- name: Determine whether ConvertX container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether ConvertX needs a restart
   ansible.builtin.set_fact:
     convertx_restart_necessary: >-
@@ -124,4 +127,5 @@
         or convertx_container_image_pull_result_ansible_module.changed | default(false)
         or convertx_container_image_pull_result_command.changed | default(false)
         or convertx_container_image_build_result.changed | default(false)
+        or convertx_container_stale | bool
       }}
