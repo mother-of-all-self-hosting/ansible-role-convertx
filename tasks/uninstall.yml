@@ -69,6 +69,7 @@
               {{ convertx_container_network }}
           register: convertx_network_deletion_result
           changed_when: convertx_container_network in convertx_network_deletion_result.stdout
+          failed_when: convertx_network_deletion_result.rc != 0 and 'not found' not in convertx_network_deletion_result.stderr
 
 - name: Check existence of ConvertX local data path
   ansible.builtin.stat:
