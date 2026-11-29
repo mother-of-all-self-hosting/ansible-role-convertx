@@ -124,9 +124,9 @@
     convertx_restart_necessary: >-
       {{
         convertx_support_files_result.changed | default(false)
-        or convertx_systemd_service_result.changed | default(false)
         or convertx_container_image_pull_result_ansible_module.changed | default(false)
         or convertx_container_image_pull_result_command.changed | default(false)
         or convertx_container_image_build_result.changed | default(false)
+        or convertx_systemd_service_result.changed | default(false)
         or convertx_container_stale | bool
       }}
