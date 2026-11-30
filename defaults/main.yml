@@ -18,6 +18,8 @@ convertx_data_path: "{{ convertx_base_path }}/data"
 # renovate: datasource=docker depName=c4illin/convertx versioning=semver
 convertx_version: v0.20.0
 
+convertx_architecture: amd64
+
 convertx_uid: ""
 convertx_gid: ""
 
